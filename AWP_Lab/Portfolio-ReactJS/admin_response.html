@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin | Responses</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .card-box {
+      background: #000000;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 6px #d1760fb6;
+    }
+    .card-actions {
+      margin-top: 0.5rem;
+    }
+    .card-actions button {
+      margin-right: 0.5rem;
+    }
+    .card-box input, .card-box textarea {
+      width: 100%;
+      margin-bottom: 0.5rem;
+      padding: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-btn-top">← Back to Home</a>
+
+  <main class="container" id="adminApp"></main>
+
+  <!-- React & Babel CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    function AdminResponses() {
+      const [authenticated, setAuthenticated] = useState(false);
+      const [submissions, setSubmissions] = useState([]);
+      const [passwordEntered, setPasswordEntered] = useState(false);
+      const [passwordInput, setPasswordInput] = useState("");
+      const [editingIndex, setEditingIndex] = useState(null);
+      const [editedEntry, setEditedEntry] = useState({});
+
+      const correctPassword = "admin123";
+
+      function handlePasswordSubmit(e) {
+        e.preventDefault();
+        if (passwordInput === correctPassword) {
+          setAuthenticated(true);
+          const data = JSON.parse(localStorage.getItem("formSubmissions") || "[]");
+          setSubmissions(data.reverse());
+        } else {
+          alert("Incorrect password");
+          setAuthenticated(false);
+        }
+        setPasswordEntered(true);
+      }
+
+      const clearAll = () => {
+        if (confirm("Are you sure you want to delete all responses?")) {
+          localStorage.removeItem("formSubmissions");
+          setSubmissions([]);
+        }
+      };
+
+      const deleteEntry = (index) => {
+        const updated = [...submissions];
+        updated.splice(index, 1);
+        localStorage.setItem("formSubmissions", JSON.stringify([...updated].reverse()));
+        setSubmissions(updated);
+      };
+
+      const startEdit = (index) => {
+        setEditingIndex(index);
+        setEditedEntry({ ...submissions[index] });
+      };
+
+      const cancelEdit = () => {
+        setEditingIndex(null);
+        setEditedEntry({});
+      };
+
+      const saveEdit = (index) => {
+        const updated = [...submissions];
+        updated[index] = editedEntry;
+        localStorage.setItem("formSubmissions", JSON.stringify([...updated].reverse()));
+        setSubmissions(updated);
+        setEditingIndex(null);
+        setEditedEntry({});
+      };
+
+      if (!passwordEntered) {
+        return (
+          <div className="container section" style={{ maxWidth: "400px", margin: "5rem auto" }}>
+            <h2>Admin Login</h2>
+            <form onSubmit={handlePasswordSubmit}>
+              <label htmlFor="adminPassword">Enter Password:</label>
+              <input
+                id="adminPassword"
+                type="password"
+                value={passwordInput}
+                onChange={e => setPasswordInput(e.target.value)}
+                required
+                autoFocus
+                style={{ width: "100%", padding: "0.5rem", marginBottom: "1rem" }}
+              />
+              <button type="submit" style={{ padding: "0.5rem 1rem" }}>Login</button>
+            </form>
+          </div>
+        );
+      }
+
+      if (!authenticated) {
+        return (
+          <div className="container section" style={{ maxWidth: "400px", margin: "5rem auto", color: "crimson" }}>
+            <h2>Access Denied</h2>
+            <p>You are not authorized to view this page.</p>
+            <button onClick={() => { setPasswordEntered(false); setPasswordInput(""); }} style={{ marginTop: "1rem", padding: "0.5rem 1rem" }}>
+              Try Again
+            </button>
+          </div>
+        );
+      }
+
+      return (
+        <div className="container section">
+          <h2>Contact Form Submissions</h2>
+
+          {submissions.length > 0 && (
+            <button
+              onClick={clearAll}
+              style={{
+                backgroundColor: "crimson",
+                color: "white",
+                padding: "10px 20px",
+                fontWeight: "bold",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer",
+                marginBottom: "2rem",
+                boxShadow: "0 0 12px crimson",
+              }}
+            >
+              Clear All
+            </button>
+          )}
+
+          {submissions.length === 0 ? (
+            <div className="card-box">
+              <p>No submissions yet.</p>
+            </div>
+          ) : (
+            submissions.map((entry, index) => (
+              <div key={index} className="card-box">
+                {editingIndex === index ? (
+                  <>
+                    <input
+                      type="text"
+                      value={editedEntry.name}
+                      onChange={(e) => setEditedEntry({ ...editedEntry, name: e.target.value })}
+                    />
+                    <input
+                      type="email"
+                      value={editedEntry.email}
+                      onChange={(e) => setEditedEntry({ ...editedEntry, email: e.target.value })}
+                    />
+                    <textarea
+                      rows="4"
+                      value={editedEntry.message}
+                      onChange={(e) => setEditedEntry({ ...editedEntry, message: e.target.value })}
+                    ></textarea>
+                    <div className="card-actions">
+                      <button onClick={() => saveEdit(index)}>💾 Save</button>
+                      <button onClick={cancelEdit}>✖ Cancel</button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p><strong>Name:</strong> {entry.name}</p>
+                    <p><strong>Email:</strong> {entry.email}</p>
+                    <p><strong>Message:</strong> {entry.message}</p>
+                    <div className="card-actions">
+                      <button onClick={() => startEdit(index)}>✏️ Edit</button>
+                      <button onClick={() => deleteEntry(index)}>🗑️ Delete</button>
+                    </div>
+                  </>
+                )}
+              </div>
+            ))
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("adminApp"));
+    root.render(<AdminResponses />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* Base Styling */
+body {
+  background-color: #000;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Typography Colors */
+.text-gold {
+  color: #d4af37;
+}
+
+.text-silver {
+  color: #c0c0c0;
+}
+
+/* Gold Buttons */
+.btn-gold {
+  background-color: #d4af37;
+  color: black;
+  border: none;
+}
+
+.btn-gold:hover {
+  background-color: #bfa233;
+  color: white;
+}
+
+.btn-outline-gold {
+  color: #d4af37;
+  border: 1px solid #d4af37;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+  background-color: #d4af37;
+  color: #000;
+}
+
+/* Silver Buttons */
+.btn-outline-silver {
+  color: #c0c0c0;
+  border: 1px solid #c0c0c0;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-silver:hover {
+  background-color: #c0c0c0;
+  color: #000;
+}
+
+/* Hero Carousel Slides */
+.hero-slide {
+  height: 65vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero-slide::before {
+  /* content: ""; */
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.carousel-caption {
+  position: center;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.carousel .carousel-item {
+  transition: opacity 1s ease-in-out;
+}
+
+/* Product Cards - Gold */
+.gold-card {
+  background-color: #1a1a1a;
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gold-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 50px rgba(212, 175, 55, 0.3);
+}
+
+.gold-card .price {
+  font-weight: bold;
+  color: #d4af37;
+}
+
+.gold-card .card-text { 
+  font-size : 15px;
+  font-weight: bold;
+  color: hsl(46, 27%, 39%);
+}
+
+/* Product Cards - Silver */
+.silver-card {
+  background-color: #1a1a1a;
+  border: 2px solid rgba(192, 192, 192, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.silver-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 50px rgba(192, 192, 192, 0.4);
+  animation: pulse 1s infinite alternate;
+}
+
+.silver-card .price {
+  font-weight: bold;
+  color: #c0c0c0;
+}
+
+.silver-card .card-text { 
+  font-size : 15px;
+  font-weight: bold;
+  color: rgb(130, 128, 120);
+}
+
+/* Silver Hover Animation */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 15px rgba(192, 192, 192, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 25px rgba(192, 192, 192, 0.6);
+  }
+}
+
+/* Footer */
+footer {
+  height: 12vh;
+  border-top: 1px solid #333;
+  line-height: 1 px;
+  font-size: 17px;
+}
+
+/* Navbar brand */
+.navbar-brand {
+  font-size: 1.8rem;
+}

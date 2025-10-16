@@ -1,0 +1,593 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body and fonts */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: black;           
+  color: lightgray;                  
+  min-height: 100vh;
+  padding-top: 60px; 
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Links */
+a {
+  color: dodgerblue;                
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover, a:focus {
+  color: skyblue;
+  text-decoration: underline;
+}
+
+/* Navigation */
+nav {
+  background-color: dimgray;         
+  padding: 12px 30px;
+  display: flex;
+  gap: 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+nav a {
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: lightgray;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+nav a.active,
+nav a:hover {
+  background-color: dodgerblue;
+  color: white;
+  box-shadow: 0 0 8px dodgerblue;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: 5rem auto;
+  padding: 0 1rem;
+  display: inline;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Section Titles */
+h2 {
+  color: skyblue;
+  font-weight: 700;
+  margin-bottom: 5rem;
+  text-align: center;
+  text-shadow: 0 0 6px dodgerblue88;
+}
+
+/* Card Buttons for About page */
+.card-btn {
+  background-color: #212121;
+  border: 2px solid dodgerblue;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 2rem;
+  margin-right: 1rem;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: lightgray;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  user-select: none;
+  box-shadow: 0 0 15px dodgerblue44;
+}
+.card-btn:hover {
+  background-color: #2e2e2e;
+  box-shadow: 0 0 30px dodgerbluecc;
+}
+
+/* Card box for detail pages */
+.card-box {
+  background-color: #212121;
+  border-radius: 14px;
+  padding: 20px 25px;
+  margin-bottom: 1.5rem;
+  border: 2px solid dodgerblue;
+  box-shadow: 0 0 15px dodgerblue44;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  color: white; 
+}
+.card-box:hover {
+  background-color: #2e2e2e;
+  box-shadow: 0 0 20px dodgerbluecc;
+}
+
+/* Lists (Skills, Softskills, Languages) */
+.skills-list,
+.softskills-list,
+.languages-list {
+  list-style-type: disc;
+  margin-left: 1.7rem;
+  font-size: 1.15rem;
+  color: gainsboro;
+  margin-bottom: 1.5rem;
+}
+.skills-list li,
+.softskills-list li,
+.languages-list li {
+  margin-bottom: 0.7rem;
+}
+
+/* Back Button fixed below navbar with space */
+.back-btn-top {
+  position: fixed;
+  top: 80px;    /* space below navbar */
+  left: 25px;   /* space from left */
+  background-color: dodgerblue;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 12px dodgerblue;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1100;
+  display: inline-block;
+  width: auto;
+}
+.back-btn-top:hover {
+  background-color: deepskyblue;
+  box-shadow: 0 0 20px deepskyblue;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Contact Form Styling */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 600px;
+  margin: 0 auto 2rem auto;
+}
+
+form label {
+  font-weight: 600;
+  color: skyblue;
+  font-size: 1.1rem;
+}
+
+form input,
+form textarea {
+  padding: 10px 14px;
+  font-size: 1rem;
+  border: 2px solid dodgerblue;
+  border-radius: 8px;
+  background-color: black;
+  color: lightgray;
+  transition: border-color 0.3s ease;
+  resize: vertical;
+}
+
+form input:focus,
+form textarea:focus {
+  outline: none;
+  border-color: deepskyblue;
+  box-shadow: 0 0 8px deepskyblueaa;
+}
+
+/* Submit Button */
+button[type="submit"] {
+  background-color: dodgerblue;
+  color: white;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 12px dodgerbluecc;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+button[type="submit"]:hover,
+button[type="submit"]:focus {
+  background-color: deepskyblue;
+  box-shadow: 0 0 20px deepskybluedd;
+}
+
+/* Back Button for Contact and Projects Page */
+.back-btn {
+  display: inline-block;
+  margin: 1.5rem auto;
+  background-color: transparent;
+  color: dodgerblue;
+  border: 2px solid dodgerblue;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  max-width: 180px;
+  display: block;
+}
+.back-btn:hover,
+.back-btn:focus {
+  background-color: dodgerblue;
+  color: white;
+  box-shadow: 0 0 15px dodgerbluecc;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  nav a {
+    padding: 10px 15px;
+    margin-bottom: 8px;
+  }
+  .card-btn {
+    font-size: 1.3rem;
+    padding: 18px;
+  }
+  form {
+    padding: 0 1rem;
+  }
+  button[type="submit"] {
+    width: 100%;
+  }
+  .back-btn {
+    max-width: 100%;
+  }
+}
+
+/* Updated Hero Section */
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  animation: fadeIn 0.8s ease forwards;
+  margin-top: 8rem;
+}
+
+.intro-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.intro-text h1 {
+  font-size: 2.6rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.name-highlight {
+  color: dodgerblue;
+  text-shadow: 0 0 10px dodgerblueaa;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  color: skyblue;
+  margin-bottom: 1rem;
+}
+
+.bio {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: gainsboro;
+  margin-bottom: 1.5rem;
+  text-align: justify;  /* Add this line to justify the text */
+}
+
+
+/* Right-side Profile Image */
+.profile-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.profile-photo-right {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 50%;                   
+  border: 4px solid dodgerblue;          
+  box-shadow: 0 0 25px dodgerblue44;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.profile-photo-right:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px dodgerblueaa;
+  border-color: deepskyblue; 
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icon {
+  font-size: 1.8rem;
+  color: dodgerblue;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.social-icon:hover {
+  color: skyblue;
+  transform: scale(1.15);
+}
+
+/* Fix Back Button Top-Left Below Navbar */
+.back-btn-top {
+  position: fixed;
+  top: 150px; /* just below the navbar height */
+  left: 25px;
+  background-color: dodgerblue;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 12px dodgerblue;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1100;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .profile-photo-right {
+    width: 70%;
+  }
+
+  .back-btn-top {
+    top: 70px;
+    left: 15px;
+    font-size: 0.9rem;
+  }
+}
+
+
+/* Certification Page */
+.certifications-page .card-box {
+  margin-bottom: 2rem;
+  background-color: #212121;
+  border-radius: 14px;
+  padding: 20px 25px;
+  border: 2px solid dodgerblue;
+  box-shadow: 0 0 15px dodgerblue44;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  color: white;
+}
+
+.certifications-page .card-box:hover {
+  background-color: #2e2e2e;
+  box-shadow: 0 0 20px dodgerbluecc;
+}
+
+.certifications-page h3 {
+  font-size: 1.8rem;
+  color: skyblue;
+  margin-bottom: 0.5rem;
+}
+
+.certifications-page p {
+  color: gainsboro;
+  font-size: 1.1rem;
+  margin-bottom: 0.7rem;
+}
+
+.certifications-page .card-btn {
+  background-color: #212121;
+  border: 2px solid dodgerblue;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: lightgray;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  user-select: none;
+  box-shadow: 0 0 15px dodgerblue44;
+}
+
+.certifications-page .card-btn:hover {
+  background-color: #2e2e2e;
+  box-shadow: 0 0 30px dodgerbluecc;
+}
+
+.certifications-page h2 {
+  text-align: center;
+  color: skyblue;
+  font-weight: 700;
+  margin-bottom: 4rem;
+}
+
+/* Hobbies Page */
+.hobbies-page .card-box {
+  margin-bottom: 2rem;
+  background-color: #212121;
+  border-radius: 14px;
+  padding: 20px 25px;
+  border: 2px solid dodgerblue;
+  box-shadow: 0 0 15px dodgerblue44;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  color: white;
+}
+
+.hobbies-page .card-box:hover {
+  background-color: #2e2e2e;
+  box-shadow: 0 0 20px dodgerbluecc;
+}
+
+.hobbies-page h3 {
+  font-size: 1.8rem;
+  color: skyblue;
+  margin-bottom: 0.5rem;
+}
+
+.hobbies-page p {
+  color: gainsboro;
+  font-size: 1.1rem;
+  margin-bottom: 0.7rem;
+}
+
+.hobbies-page .card-btn {
+  background-color: #212121;
+  border: 2px solid dodgerblue;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: lightgray;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  user-select: none;
+  box-shadow: 0 0 15px dodgerblue44;
+}
+
+.hobbies-page .card-btn:hover {
+  background-color: #2e2e2e;
+  box-shadow: 0 0 30px dodgerbluecc;
+}
+
+.hobbies-page h2 {
+  text-align: center;
+  color: skyblue;
+  font-weight: 700;
+  margin-bottom: 4rem;
+}
+
+/* Common Styles for Both Pages (Certifications and Hobbies) */
+.main-content {
+  margin-bottom: 3rem;
+}
+
+.card-link {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+}
+
+.card-box {
+  background-color: #212121;
+  border-radius: 14px;
+  padding: 25px;
+  border: 2px solid dodgerblue;
+  box-shadow: 0 0 15px dodgerblue44;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  color: white;
+}
+
+.card-box:hover {
+  background-color: #2e2e2e;
+  box-shadow: 0 0 20px dodgerbluecc;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .certifications-page .card-box,
+  .hobbies-page .card-box {
+    padding: 15px;
+  }
+
+  .certifications-page h3,
+  .hobbies-page h3 {
+    font-size: 1.6rem;
+  }
+
+  .certifications-page p,
+  .hobbies-page p {
+    font-size: 1rem;
+  }
+
+  .card-btn {
+    font-size: 1.3rem;
+    padding: 15px;
+  }
+}
+
+.education-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 30px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  color: #333;
+  background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.education-table thead {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+}
+
+.education-table th,
+.education-table td {
+  padding: 16px 20px;
+  text-align: left;
+}
+
+.education-table tbody tr {
+  border-top: 1px solid #e6e6e6;
+  transition: background-color 0.3s ease;
+}
+
+.education-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.education-table tbody tr:hover {
+  background-color: #f0f8ff;
+}
+
+@media (max-width: 768px) {
+  .education-table {
+    font-size: 14px;
+  }
+
+  .education-table th,
+  .education-table td {
+    padding: 12px 14px;
+  }
+}

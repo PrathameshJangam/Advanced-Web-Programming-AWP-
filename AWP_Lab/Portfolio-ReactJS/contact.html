@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact | Prathamesh Jangam</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+
+  <a href="index.html" class="back-btn-top">← Back to Home</a>
+
+  <main class="container section">
+    <h2>Contact Me</h2>
+    <form id="contactForm" novalidate>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">Send Message</button>
+
+      <p id="formMessage" class="form-msg"></p>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const formMessage = document.getElementById("formMessage");
+
+      // Simple email validation regex
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      formMessage.textContent = "";
+      formMessage.style.color = "";
+
+      if (!name || !email || !message) {
+        formMessage.textContent = "Please fill in all fields.";
+        formMessage.style.color = "crimson";
+        return;
+      }
+
+      if (!emailRegex.test(email)) {
+        formMessage.textContent = "Invalid email format.";
+        formMessage.style.color = "crimson";
+        return;
+      }
+
+      // Save data to localStorage
+      const submissions = JSON.parse(localStorage.getItem("formSubmissions") || "[]");
+      submissions.push({ name, email, message });
+      localStorage.setItem("formSubmissions", JSON.stringify(submissions));
+
+      this.reset();
+      formMessage.textContent = "Message sent successfully!";
+      formMessage.style.color = "limegreen";
+    });
+  </script>
+</body>
+</html>
